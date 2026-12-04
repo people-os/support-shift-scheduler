@@ -116,6 +116,12 @@
           "description": "Whether or not 3-slots from agents' preferences may be scheduled",
           "type": "boolean"
         },
+        "rebalancingUrgency": {
+          "description": "How aggressively fair shares compensate for historical teamwork balances (higher = more aggressive)",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
         "optimizationTimeout": {
           "description": "Optimization timeout for constraint solver (in hours)",
           "type": "number"

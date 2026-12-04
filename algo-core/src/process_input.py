@@ -18,9 +18,8 @@ import datetime
 import pandas as pd
 import numpy as np
 
-# A higher value here will compensate more aggressively for historical
-# teamwork balances:
-rebalancing_urgency = 30
+# Default used when a channel's options file doesn't set rebalancingUrgency:
+DEFAULT_REBALANCING_URGENCY = 30
 
 # def tracks_hours_to_slots(tracks):
 #     for track in tracks:
@@ -120,7 +119,7 @@ def remove_agents_not_available_this_week(
     return df_agents
 
 
-def calculate_fair_shares(df_agents, total_slots_covered):
+def calculate_fair_shares(df_agents, total_slots_covered, rebalancing_urgency):
     """Determine fair share per agent.
 
     Fair share is based on hours to be covered, agents' responsibility
@@ -228,7 +227,9 @@ def setup_agents_dataframe(agents, config):
     )
 
     # Calculate fair shares per agent:
-    df_agents = calculate_fair_shares(df_agents, config["total_slots_covered"])
+    df_agents = calculate_fair_shares(
+        df_agents, config["total_slots_covered"], config["rebalancing_urgency"]
+    )
     return [df_agents, unavailable_agents]
 
 
@@ -278,6 +279,12 @@ def process_input_data(input_json, sr_onboarding, sr_mentors):
 
     config["max_shifts_per_agent_per_day"] = int(
         input_json["options"]["maxShiftsPerAgentPerDay"]
+    )
+
+    config["rebalancing_urgency"] = float(
+        input_json["options"].get(
+            "rebalancingUrgency", DEFAULT_REBALANCING_URGENCY
+        )
     )
 
     config["total_slots_covered"] = get_total_slots_covered(

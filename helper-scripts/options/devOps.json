@@ -7,6 +7,7 @@
     "maxShiftsPerAgentPerDay": 2,
     "useTwos": true,
     "useThrees" : false,
+    "rebalancingUrgency": 7,
     "optimizationTimeout": 1.0,
     "logSheet": "10Tlty1YQsHS5vs6T0vXSOyt1N_dajuHcG095H5IIa5E",
     "onboardingSheet": "13S1mDstNIb5hwEJ6XScGEuAVy0isvTZh_dIT2ZINuCo",
