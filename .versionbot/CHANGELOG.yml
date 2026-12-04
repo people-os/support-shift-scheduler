@@ -1,4 +1,19 @@
 - commits:
+    - subject: Include rebalancing urgency in channel options, and relax for DevOps
+      hash: cf4a930148a7b6a45f97a4918f04e3928d2226ba
+      body: |
+        https://balena.fibery.io/Work/Project/Exploring-On-Call-scheduling-challenges-3030
+      footer:
+        Change-type: minor
+        change-type: minor
+        Signed-off-by: AlidaOdendaal <alida@balena.io>
+        signed-off-by: AlidaOdendaal <alida@balena.io>
+      author: AlidaOdendaal
+      nested: []
+  version: 7.1.0
+  title: ""
+  date: 2026-12-04T13:01:18.011Z
+- commits:
     - subject: "fix: DevOps policy name and shift name should be configurable"
       hash: 2d41619b1ff2baae79dca6637f018daeaad7b29f
       body: |
