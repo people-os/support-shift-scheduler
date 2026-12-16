@@ -29,10 +29,11 @@
       {"start_day": 1, "end_day": 1, "min_hours": 17, "max_hours": 17},
       {"start_day": 2, "end_day": 2, "min_hours": 17, "max_hours": 17},
       {"start_day": 3, "end_day": 3, "min_hours": 17, "max_hours": 17},
-      {"start_day": 4, "end_day": 4, "min_hours": 17, "max_hours": 17}
+      {"start_day": 4, "end_day": 4, "min_hours": 0, "max_hours": 0}
     ],
     "agentDistribution": [
-      {"start_day": 0, "end_day": 4, "start_hour": 8, "end_hour": 25, "min_agents": 1, "max_agents": 1, "min_support_engineers": 1}
+      {"start_day": 0, "end_day": 3, "start_hour": 8, "end_hour": 25, "min_agents": 1, "max_agents": 1, "min_support_engineers": 1},
+      {"start_day": 4, "end_day": 4, "start_hour": 8, "end_hour": 25, "min_agents": 0, "max_agents": 0, "min_support_engineers": 0}
     ]
   },
   "alternativeCover": {
