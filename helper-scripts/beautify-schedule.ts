@@ -17,12 +17,17 @@ import * as dotenv from 'dotenv';
 dotenv.config();
 
 import * as _ from 'lodash';
+import * as moment from 'moment-timezone';
 import * as fs from 'mz/fs';
 // import zulipInit = require('zulip-js');
 import * as zulipInit from 'zulip-js';
 import { readAndParseJSONSchedule } from '../lib/validate-json';
 
 const MINUTES = 60 * 1000;
+// Shift slots are half-hour offsets from midnight in this time zone
+const TIMEZONE = 'Europe/London';
+// Write shift times as Zulip global times, which Zulip shows in each reader's local time
+const ZULIP_LOCAL_TIMES = process.env.ZULIP_LOCAL_TIMES === 'true';
 
 const dateFormat = new Intl.DateTimeFormat('en', {
 	timeZone: 'UTC',
@@ -44,6 +49,14 @@ function prettyHourStr(hour) {
 	} else {
 		return `${_.padStart(`${Math.floor(hour)}`, 2, '0')}:30`;
 	}
+}
+
+function formatSlot(startDate: string, slot: number) {
+	if (!ZULIP_LOCAL_TIMES) {
+		return prettyHourStr(slot);
+	}
+	const time = moment.tz(startDate, TIMEZONE).add(30 * slot, 'minutes');
+	return `<time:${time.format()}>`;
 }
 
 async function getZulipUsers() {
@@ -79,6 +92,7 @@ async function writePrettifiedShiftsText(
 	let prettySchedule = '';
 	const dailyAgents: Array<{ day: Date; hours: any[] }> = [];
 	let maxHours = 0;
+	const timezoneLabel = ZULIP_LOCAL_TIMES ? ' (London time)' : '';
 
 	for (const epoch of shiftsJson) {
 		const epochDate = new Date(epoch.start_date);
@@ -95,13 +109,13 @@ async function writePrettifiedShiftsText(
 			);
 			if (startDate.getUTCDay() !== lastStartDate.getUTCDay()) {
 				lastStartDate = startDate;
-				prettySchedule += `\nShifts for ${dateFormat.format(startDate)}\n`;
+				prettySchedule += `\nShifts for ${dateFormat.format(startDate)}${timezoneLabel}\n`;
 			}
 			const agentName =
 				shift.agent.replace(/ <.*>/, '').replace(/@/, '@**') + '**';
 			const len = (shift.end - shift.start) / 2;
-			const startStr = prettyHourStr(shift.start);
-			const endStr = prettyHourStr(shift.end);
+			const startStr = formatSlot(epoch.start_date, shift.start);
+			const endStr = formatSlot(epoch.start_date, shift.end);
 			prettySchedule += `${startStr} - ${endStr} (${len} hours) - ${agentName}\n`;
 			agentHours[agentName] = agentHours[agentName] ?? 0;
 			agentHours[agentName] += len;
@@ -135,7 +149,7 @@ async function writePrettifiedShiftsText(
 	);
 
 	prettySchedule += '\n\n```';
-	prettySchedule += '\nAgents per day \n\n';
+	prettySchedule += `\nAgents per day${timezoneLabel} \n\n`;
 	prettySchedule += header;
 
 	for (let i = 0; i < maxHours; i++) {

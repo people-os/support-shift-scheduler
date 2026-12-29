@@ -146,6 +146,8 @@ $ npm run beautify-schedule $startDate $supportName
 
 This script writes a formatted schedule to the file `beautified-schedule.txt`, which is a helpful view as a sanity check that the schedule is legitimate. The script also writes message text for our internal chat to the files `markdown-agents.txt`, which prompts the scheduled agents to check their calendars after the Google Calendar invites have been sent, and `markdown-onboarding.txt`, which alerts the onboarders and mentors to the onboarding shifts.
 
+By default, `beautified-schedule.txt` shows shift times as plain text in London time. Set the environment variable `ZULIP_LOCAL_TIMES=true` to write them as [Zulip global times](https://zulip.com/help/global-times) instead, which Zulip shows in each reader's local time. The day headings and the "Agents per day" table stay in London time.
+
 If, for some reason, the schedule needs to be modified, it should be edited directly in `support-shift-scheduler-output.json`, after which the `beautify-schedule` script should be rerun as above to update the text files.
 
 
